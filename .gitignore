@@ -1,0 +1,5 @@
+/vendor/
+/plugin/vendor/
+/.phpunit.cache/
+*.swp
+.DS_Store

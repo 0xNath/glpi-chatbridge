@@ -1,0 +1,24 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  php:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      - name: PHP syntax lint
+        run: find plugin -name '*.php' -print0 | xargs -0 -n1 php -l
+      - name: Run PHP unit tests
+        run: |
+          set -euo pipefail
+          for test in plugin/tests/*_test.php; do
+            echo "=== $test ==="
+            php "$test"
+          done

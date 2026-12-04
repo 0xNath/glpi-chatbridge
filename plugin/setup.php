@@ -11,7 +11,7 @@ use Glpi\Plugin\Hooks;
 use GlpiPlugin\Chatbridge\Config as ChatbridgeConfig;
 
 if (!defined('PLUGIN_CHATBRIDGE_VERSION')) {
-    define('PLUGIN_CHATBRIDGE_VERSION', '0.1.0');
+    define('PLUGIN_CHATBRIDGE_VERSION', '0.2.0');
 }
 
 spl_autoload_register(static function (string $class): void {

@@ -44,6 +44,8 @@ final class Config
             'inbound_secret_policy'    => self::INBOUND_POLICY_REDACT,
             'replay_window_seconds'    => self::DEFAULT_REPLAY_WINDOW_SECONDS,
             'hive_forwarding_enabled'  => true,
+            'queue_max_retries'        => DeliveryQueue::DEFAULT_MAX_RETRIES,
+            'queue_base_backoff_sec'   => DeliveryQueue::DEFAULT_BASE_BACKOFF_SECONDS,
         ];
     }
 
@@ -66,6 +68,16 @@ final class Config
             : self::DEFAULT_REPLAY_WINDOW_SECONDS;
         $window = max(30, min(900, $window));
 
+        $maxRetries = is_numeric($merged['queue_max_retries'])
+            ? (int) $merged['queue_max_retries']
+            : DeliveryQueue::DEFAULT_MAX_RETRIES;
+        $maxRetries = max(1, min(20, $maxRetries));
+
+        $baseBackoff = is_numeric($merged['queue_base_backoff_sec'])
+            ? (int) $merged['queue_base_backoff_sec']
+            : DeliveryQueue::DEFAULT_BASE_BACKOFF_SECONDS;
+        $baseBackoff = max(1, min(60, $baseBackoff));
+
         return [
             'enabled'                  => (bool) $merged['enabled'],
             'slack_bot_token'          => is_string($merged['slack_bot_token']) ? trim($merged['slack_bot_token']) : '',
@@ -78,6 +90,8 @@ final class Config
             'inbound_secret_policy'    => $policy,
             'replay_window_seconds'    => $window,
             'hive_forwarding_enabled'  => (bool) $merged['hive_forwarding_enabled'],
+            'queue_max_retries'        => $maxRetries,
+            'queue_base_backoff_sec'   => $baseBackoff,
         ];
     }
 

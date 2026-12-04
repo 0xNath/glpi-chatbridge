@@ -1,0 +1,82 @@
+/*
+ * glpi-chatbridge — Native GLPI 11 & 12 Tabler/Bootstrap styles.
+ * Strict CSP compliant (external stylesheet only, no inline styles).
+ */
+
+.chatbridge-dashboard {
+    --cb-surface: var(--tblr-bg-surface, #ffffff);
+    --cb-border: var(--tblr-border-color, #e6e7e9);
+    --cb-muted: var(--tblr-secondary, #626976);
+    --cb-danger: var(--tblr-danger, #d63939);
+    --cb-success: var(--tblr-success, #2fb344);
+    --cb-warning: var(--tblr-warning, #f76707);
+    --cb-primary: var(--tblr-primary, #206bc4);
+}
+
+.chatbridge-provider-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+}
+
+.chatbridge-provider-card {
+    background: var(--cb-surface);
+    border: 1px solid var(--cb-border);
+    border-radius: var(--tblr-border-radius, 4px);
+    padding: 0.875rem 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.chatbridge-provider-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+}
+
+.chatbridge-provider-icon {
+    font-size: 1.35rem;
+    color: var(--cb-primary);
+}
+
+.chatbridge-isolation-banner {
+    border-left: 4px solid var(--cb-success);
+    background: var(--cb-surface);
+}
+
+.chatbridge-dlq-counter {
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+.chatbridge-dlq-counter.is-alert {
+    color: var(--cb-danger);
+}
+
+.chatbridge-dlq-counter.is-clean {
+    color: var(--cb-success);
+}
+
+.chatbridge-filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.chatbridge-search-input {
+    max-width: 320px;
+}
+
+.chatbridge-row-hidden {
+    display: none;
+}
+
+.chatbridge-mono {
+    font-family: var(--tblr-font-monospace, ui-monospace, SFMono-Regular, Menlo, monospace);
+    font-size: 0.85em;
+}

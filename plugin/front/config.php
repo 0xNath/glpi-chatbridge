@@ -25,7 +25,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update'])) {
 $cfg = ChatbridgeConfig::getAll();
 
 Html::header('Chatbridge', $_SERVER['PHP_SELF'], 'config', 'plugins');
-echo '<div class="container py-3"><div class="card"><div class="card-header"><h3 class="card-title">Chatbridge configuration</h3></div><div class="card-body">';
+echo '<div class="container py-3"><div class="card"><div class="card-header d-flex align-items-center justify-content-between"><h3 class="card-title mb-0">Chatbridge configuration</h3><a href="channels.php" class="btn btn-outline-primary btn-sm"><i class="ti ti-route me-1"></i>Channels &amp; Delivery Queue</a></div><div class="card-body">';
 echo '<form method="post">';
 echo '<p class="text-muted">Secrets (bot tokens and signing secrets) are encrypted via GLPI SECURED_CONFIGS.</p>';
 echo '<div class="mb-3"><label class="form-label">Inbound secret policy</label>';

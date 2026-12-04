@@ -22,17 +22,23 @@ final class BridgeService
     /** @var callable(string, array<string, mixed>): bool */
     private $transport;
 
+    private readonly SecretFilter $secretFilter;
+
     /**
      * @param list<ProviderInterface>                             $providers
      * @param null|callable(string, array<string, mixed>): bool   $transport
      */
-    public function __construct(array $providers, ?callable $transport = null)
-    {
+    public function __construct(
+        array $providers,
+        ?callable $transport = null,
+        ?SecretFilter $secretFilter = null,
+    ) {
         foreach ($providers as $provider) {
             $this->providers[$provider->getName()] = $provider;
         }
 
-        $this->transport = $transport ?? static fn(string $providerName, array $payload): bool => false;
+        $this->transport    = $transport ?? static fn(string $providerName, array $payload): bool => false;
+        $this->secretFilter = $secretFilter ?? new SecretFilter();
     }
 
     /**
@@ -67,8 +73,16 @@ final class BridgeService
             return false;
         }
 
+        // Security invariant: every outbound chat message passes through secret/PII redaction.
+        $safeMessage = $message;
+        foreach (['title', 'body', 'author'] as $field) {
+            if (isset($safeMessage[$field]) && is_string($safeMessage[$field])) {
+                $safeMessage[$field] = $this->secretFilter->filter($safeMessage[$field])['text'];
+            }
+        }
+
         $provider = $this->providers[$binding->provider];
-        $payload  = $provider->formatOutbound($binding, $message);
+        $payload  = $provider->formatOutbound($binding, $safeMessage);
 
         try {
             return (bool) ($this->transport)($binding->provider, $payload);

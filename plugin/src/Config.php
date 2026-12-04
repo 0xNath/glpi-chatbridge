@@ -103,6 +103,27 @@ final class Config
         if (class_exists(\Config::class)) {
             /** @var array<string, mixed> $values */
             $values = \Config::getConfigurationValues(self::CONTEXT);
+            if (!is_array($values)) {
+                $values = [];
+            }
+            if (class_exists(\GLPIKey::class)) {
+                $glpiKey = new \GLPIKey();
+                if (method_exists($glpiKey, 'decrypt')) {
+                    foreach (self::SECURED_KEYS as $securedKey) {
+                        if (!isset($values[$securedKey]) || !is_string($values[$securedKey]) || $values[$securedKey] === '') {
+                            continue;
+                        }
+                        try {
+                            $decrypted = @$glpiKey->decrypt($values[$securedKey]);
+                            if (is_string($decrypted) && $decrypted !== '') {
+                                $values[$securedKey] = $decrypted;
+                            }
+                        } catch (\Throwable) {
+                            // Preserve stored value if not encrypted with GLPIKey (e.g. legacy/test value).
+                        }
+                    }
+                }
+            }
             return self::normalize($values);
         }
 

@@ -17,6 +17,12 @@ Session::checkRight(Config::$rightname, UPDATE);
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update'])) {
     $clean = ChatbridgeConfig::normalize($_POST);
+    // Preserve existing SECURED_CONFIGS values when the form omits them or submits blank inputs.
+    foreach (ChatbridgeConfig::SECURED_KEYS as $secretKey) {
+        if (!isset($_POST[$secretKey]) || !is_string($_POST[$secretKey]) || trim($_POST[$secretKey]) === '') {
+            unset($clean[$secretKey]);
+        }
+    }
     Config::setConfigurationValues(ChatbridgeConfig::CONTEXT, $clean);
     Session::addMessageAfterRedirect(__('Chatbridge settings saved.', 'chatbridge'));
     Html::back();

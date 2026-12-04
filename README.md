@@ -7,6 +7,12 @@
 
 Bidirectional real-time bridge plugin for **GLPI 11 & 12** connecting GLPI Tickets, Problems, and Changes to **Microsoft Teams**, **Mattermost**, and **Slack**.
 
+## Screenshots (GLPI 12)
+
+| Channels & Dead-Letter Queue (`front/channels.php`) | Plugin Configuration (`front/config.php`) |
+|---|---|
+| ![GLPI 12 Chatbridge Channels, Provider Health, Private Isolation and Dead-Letter Queue](docs/img/channels.png) | ![GLPI 12 Chatbridge plugin configuration](docs/img/config.png) |
+
 ## Key features
 
 - **Channel & thread bindings** (`Binding`, `BridgeService`): bind any GLPI Ticket, Problem, or Change to a Teams, Mattermost, or Slack thread with a strict **public vs private** channel flag — private GLPI followups **never leak** to public channels, and every outbound message passes through secret/PII redaction.

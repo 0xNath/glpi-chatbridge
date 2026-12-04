@@ -7,10 +7,6 @@
 
 Bidirectional real-time bridge plugin for **GLPI 11 & 12** connecting GLPI Tickets, Problems, and Changes to **Microsoft Teams**, **Mattermost**, and **Slack**.
 
-| | |
-|---|---|
-| ![Interactive Teams/Slack ticket card with 1-click GLPI approval and @IA forwarding](docs/img/chat-ticket-card.png) | ![GLPI ticket timeline bound to chat with inbound secret redaction via glpi-documentaliste](docs/img/glpi-timeline-bridge.png) |
-
 ## Key features
 
 - **Channel & thread bindings** (`Binding`, `BridgeService`): bind any GLPI Ticket, Problem, or Change to a Teams, Mattermost, or Slack thread with a strict **public vs private** channel flag — private GLPI followups **never leak** to public channels.

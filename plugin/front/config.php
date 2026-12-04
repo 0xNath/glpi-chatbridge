@@ -9,6 +9,10 @@ declare(strict_types=1);
 
 use GlpiPlugin\Chatbridge\Config as ChatbridgeConfig;
 
+if (is_file(__DIR__ . '/../../../inc/includes.php')) {
+    require_once __DIR__ . '/../../../inc/includes.php';
+}
+
 Session::checkRight(Config::$rightname, UPDATE);
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update'])) {
